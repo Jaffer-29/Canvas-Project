@@ -2,34 +2,46 @@
 
 ![Java 8+](https://img.shields.io/badge/Java-8%2B-E76F00) ![Swing](https://img.shields.io/badge/GUI-Swing-0284C7) ![Data structure](https://img.shields.io/badge/Data%20structure-Stack-D97706)
 
-A small paint app in Java Swing. Draw with the mouse, undo your mistakes and save the drawing as a picture.
+A desktop paint app in Java Swing. It remembers every line you draw, so you can undo, redo and save your drawing as a picture.
 
 ![Paint Canvas window](docs/Screenshots/Paint%20Canvas.png)
 
 ## Features
 
-- **Brush** in any color, from size 2 to 40
-- **Eraser** that gives you your last color back when you turn it off
-- **Undo and redo** for every line
-- **Save as PNG**, with a window to choose the name and folder
-- **Reset**, which asks first
-- **Music** while you draw (optional)
-
-| Shortcut | Action |
+| Tool | What it does |
 |---|---|
-| `Ctrl+Z` / `Ctrl+Y` | Undo / Redo |
-| `Ctrl+S` | Save |
+| **Brush** | Draws smooth lines in any color, from size 2 to 40 |
+| **Eraser** | Erases, then gives you your last color back |
+| **Undo / Redo** | Takes back or restores one line at a time (`Ctrl+Z` / `Ctrl+Y`) |
+| **Save** | Saves a PNG with the name you type (`Ctrl+S`) |
+| **Reset** | Clears the page, but asks first |
+| **Music** | Plays a song while you draw (optional) |
 
-## How drawing works
+## How it works
 
-The app doesn't only paint pixels. It remembers every line, so it can draw the picture again at any time.
+Each line is a list of points, and each point stores its position, color and brush size. Finished lines go on a **stack**, so the last line drawn is the first one undone.
 
-1. Pressing the mouse starts a new line.
-2. Moving it adds points. Each point stores its position, color and brush size.
-3. Letting go puts the finished line on a **stack**.
-4. Undo moves the top line to a second stack, and redo moves it back.
+| Action | Lines on the canvas | Undone lines |
+|---|---|---|
+| Draw a red line | red | |
+| Draw a blue line | red, blue | |
+| Undo | red | blue |
+| Redo | red, blue | |
+| Undo, then draw a green line | red, green | |
 
-![What happens when you draw a line](docs/UML%20Diagrams/Drawing%20SD.png)
+In the last row, drawing something new clears the undone lines, so blue can't come back.
+
+To save, the app draws the same lines again, this time into an image file.
+
+## Diagrams
+
+**Drawing a line, then undoing it**
+
+![Drawing sequence diagram](docs/UML%20Diagrams/Drawing%20SD.png)
+
+**Classes**
+
+![Class diagram](docs/UML%20Diagrams/Class%20Diagram.png)
 
 ## Run
 
@@ -44,20 +56,16 @@ java -cp src RunFrame
 
 **For music,** put a file named `Paint Song.wav` in the main folder. A Music button will then appear.
 
-## Code structure
+## What I added
 
-| File | Job |
-|---|---|
-| [`RunFrame.java`](src/RunFrame.java) | Starts the app |
-| [`PaintGUI.java`](src/PaintGUI.java) | The window, buttons and saving |
-| [`Canvas.java`](src/Canvas.java) | Mouse drawing, undo and redo |
-| [`ColorPoints.java`](src/ColorPoints.java) | One point of a line |
-| [`MusicPlayer.java`](src/MusicPlayer.java) | Background music |
+This project started from the [Java Paint](https://github.com/curadProgrammer/Java-Paint) tutorial by curadProgrammer ([video](https://www.youtube.com/watch?v=vcgeCYKdyC4)), which has freehand drawing, a color picker and reset. On top of that, this version has:
 
-![Class diagram](docs/UML%20Diagrams/Class%20Diagram.png)
+- a brush size slider and an eraser
+- undo and redo with two stacks
+- saving drawings as PNG
+- background music
+- smooth, round lines
 
-## Credits
+## Author
 
-By **Muhammad Jaffer**, BS Computer Science, COMSATS University Islamabad, Abbottabad Campus.
-
-Started from the [Java Paint](https://github.com/curadProgrammer/Java-Paint) tutorial by curadProgrammer ([video](https://www.youtube.com/watch?v=vcgeCYKdyC4)), then extended.
+**Muhammad Jaffer**, BS Computer Science, COMSATS University Islamabad, Abbottabad Campus
