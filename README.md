@@ -74,4 +74,4 @@ This project started from the [Java Paint](https://github.com/curadProgrammer/Ja
 
 ## Author
 
-**Muhammad Jaffer**, BS Computer Science, COMSATS University Islamabad, Abbottabad Campus
+**Muhammad Jaffer**
