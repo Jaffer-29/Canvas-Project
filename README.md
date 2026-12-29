@@ -17,6 +17,10 @@ A desktop paint app in Java Swing. It remembers every line you draw, so you can 
 | **Reset** | Clears the page, but asks first |
 | **Music** | Plays a song while you draw (optional) |
 
+| Choosing a color | Saving a drawing |
+|---|---|
+| ![Color window](docs/Screenshots/Choose%20Color.png) | ![Save window](docs/Screenshots/Save%20Window.png) |
+
 ## How it works
 
 Each line is a list of points, and each point stores its position, color and brush size. Finished lines go on a **stack**, so the last line drawn is the first one undone.
@@ -54,7 +58,9 @@ javac -encoding UTF-8 src/*.java
 java -cp src RunFrame
 ```
 
-**For music,** put a file named `Paint Song.wav` in the main folder. A Music button will then appear.
+**For music,** put a file named `Paint Song.wav` in the main folder. A Music button will then appear. It turns blue while the song plays:
+
+![Music button turned on](docs/Screenshots/Music%20On.png)
 
 ## What I added
 
